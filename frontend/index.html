@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ibiza Party</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+    <header>
+
+    </header>
+
+    <main>
+        <section id="ticket-section">
+            <div>
+                <h2>Billetterie</h2>
+
+                <form id="ticket-form">
+                    <div>
+                        <label for="first-name">Prénom</label>
+                        <input id="first-name" name="first-name" type="text" required>
+                    </div>
+
+                    <div>
+                        <label for="last-name">Nom</label>
+                        <input id="last-name" name="last-name" type="text" required>
+                    </div>
+
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" required>
+                    </div>
+
+                    <div>
+                        <label for="ticket-type">Type de billet</label>
+
+                        <select id="ticket-type" name="ticket-type" required>
+                            <option value="">Choisir un type de billet</option>
+                            <option value="Pass 1 jour">Pass 1 jour</option>
+                            <option value="Pass VIP">Pass VIP</option>
+                        </select>
+                    </div>
+
+                    <button type="submit">Valider la réservation</button>
+
+                    <p id="form-message"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+
+    </footer>
+</body>
+
+</html>
