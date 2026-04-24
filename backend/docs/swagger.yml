@@ -1,0 +1,60 @@
+swagger: "2.0"
+
+info:
+  title: Ibiza Party API
+  description: API for managing fake ticket reservations for Ibiza Party.
+  version: "1.0.0"
+
+host: localhost:5000
+basePath: /
+schemes:
+  - http
+
+paths:
+  /:
+    get:
+      summary: API health check
+      responses:
+        200:
+          description: API is running
+
+  /tickets:
+    get:
+      summary: Get all ticket reservations
+      responses:
+        200:
+          description: List of all tickets
+
+    post:
+      summary: Create a new ticket reservation
+      consumes:
+        - application/json
+      parameters:
+        - in: body
+          name: ticket
+          required: true
+          schema:
+            type: object
+            required:
+              - firstName
+              - lastName
+              - email
+              - ticketType
+            properties:
+              firstName:
+                type: string
+                example: Maxime
+              lastName:
+                type: string
+                example: Dupont
+              email:
+                type: string
+                example: maxime@example.com
+              ticketType:
+                type: string
+                example: VIP
+      responses:
+        201:
+          description: Ticket reservation created
+        400:
+          description: Invalid request
