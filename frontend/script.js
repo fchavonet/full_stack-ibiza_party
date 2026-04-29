@@ -3,33 +3,16 @@
 ***********************/
 
 const ticketForm = document.getElementById("ticket-form");
-const formMessage = document.getElementById("form-message");
 const API_URL = "http://127.0.0.1:5000/tickets";
 
-let messageTimeout;
-
-function showMessage(message, type) {
-  formMessage.textContent = message;
-
-  formMessage.classList.remove("success", "error");
-  formMessage.classList.add(type);
-
-  clearTimeout(messageTimeout);
-
-  messageTimeout = setTimeout(function () {
-    formMessage.textContent = "";
-    formMessage.classList.remove("success", "error");
-  }, 3000);
-}
-
 ticketForm.addEventListener("submit", async function (event) {
+  // Prevent page reload.
   event.preventDefault();
 
-  formMessage.textContent = "";
-  formMessage.classList.remove("success", "error");
-
+  // Extract form data.
   const formData = new FormData(ticketForm);
 
+  // Build payload object.
   const ticketData = {
     firstName: formData.get("first-name").trim(),
     lastName: formData.get("last-name").trim(),
@@ -38,6 +21,7 @@ ticketForm.addEventListener("submit", async function (event) {
   };
 
   try {
+    // Send POST request to backend.
     const response = await fetch(API_URL, {
       method: "POST",
       headers: {
@@ -46,17 +30,19 @@ ticketForm.addEventListener("submit", async function (event) {
       body: JSON.stringify(ticketData),
     });
 
-    const data = await response.json();
-
+    // Handle error response.
     if (!response.ok) {
-      showMessage(data.message || "Une erreur est survenue.", "error");
+      alert("Une erreur est survenue.");
       return;
     }
 
-    showMessage("Votre réservation a bien été prise en compte.", "success");
+    // Success feedback.
+    alert("Votre réservation a bien été prise en compte.");
 
+    // Reset form fields.
     ticketForm.reset();
   } catch (error) {
-    showMessage("Impossible de contacter le serveur.", "error");
+    // Network or server error.
+    alert("Impossible de contacter le serveur.");
   }
 });
