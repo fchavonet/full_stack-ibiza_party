@@ -1,3 +1,41 @@
+/**********************
+* COUNTDOWN BEHAVIOR *
+**********************/
+
+const eventDate = new Date("2027-07-24T20:00:00").getTime();
+
+const daysElement = document.getElementById("days-element");
+const hoursElement = document.getElementById("hours-element");
+const minutesElement = document.getElementById("minutes-element");
+const secondsElement = document.getElementById("seconds-element");
+
+function updateCountdown() {
+  const currentDate = new Date().getTime();
+  const timeLeft = eventDate - currentDate;
+
+  if (timeLeft <= 0) {
+    daysElement.textContent = "000";
+    hoursElement.textContent = "00";
+    minutesElement.textContent = "00";
+    secondsElement.textContent = "00";
+    return;
+  }
+
+  const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((timeLeft / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((timeLeft / (1000 * 60)) % 60);
+  const seconds = Math.floor((timeLeft / 1000) % 60);
+
+  daysElement.textContent = String(days).padStart(3, "0");
+  hoursElement.textContent = String(hours).padStart(2, "0");
+  minutesElement.textContent = String(minutes).padStart(2, "0");
+  secondsElement.textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
 /***********************
 * TICKET FORM BEHAVIOR *
 ***********************/
