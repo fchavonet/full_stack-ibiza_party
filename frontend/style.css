@@ -310,12 +310,120 @@ nav ul {
 /* TICKET SECTION */
 #ticket-section {
     width: 100%;
-    padding: 4rem 2rem;
+    padding: 6rem 2rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 4rem;
+    background: radial-gradient(circle at bottom, rgba(254, 17, 173, 0.18), transparent 35%)
+}
+
+#ticket-container {
+    position: relative;
+    width: min(100%, 720px);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 2rem;
+    border: 1px solid rgba(254, 17, 173, 0.35);
+    border-radius: 2rem;
+    background: linear-gradient(145deg, rgba(25, 1, 81, 0.85), rgba(9, 0, 20, 0.95));
+    box-shadow: 0 0 40px rgba(254, 17, 173, 0.18), inset 0 0 30px rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+}
+
+#ticket-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(254, 17, 173, 0.22), transparent 45%);
+    pointer-events: none;
+}
+
+#ticket-container p {
+    position: relative;
+    font-size: 2.2rem;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+#ticket-form {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.form-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    padding-left: 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12rem;
+    color: var(--primary-color);
+}
+
+input,
+select {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    color: #ffffff;
+    border: 1px solid rgba(254, 17, 173, 0.25);
+    border-radius: 0.9rem;
+    background: rgba(9, 0, 20, 0.7);
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary-color);
+    background: rgba(9, 0, 20, 0.95);
+    box-shadow: 0 0 18px rgba(254, 17, 173, 0.35);
+}
+
+select option {
+    color: #000000;
+}
+
+#ticket-form-btn {
+    width: 100%;
+    height: 3.4rem;
+    margin-top: 1rem;
+    border-radius: 5rem;
+    font-size: 1rem;
+    letter-spacing: 0.08rem;
+}
+
+/* FOOTER */
+footer {
+    padding: 2rem;
+    text-align: center;
+}
+
+footer p a {
+    text-transform: none;
+    font-weight: normal;
+}
+
+#year {
+    color: #ffffff;
 }
 
 /* RESPONSIVE */
@@ -465,6 +573,10 @@ nav ul {
         width: 100%;
         padding: 1.5rem;
         border-radius: 1.4rem;
+    }
+
+    #video-section {
+        padding: 0;
     }
 }
 

@@ -36,6 +36,17 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 
+/*****************
+* VIDEO BEHAVIOR *
+*****************/
+
+const backgroundVideo = document.getElementById("background-video");
+
+backgroundVideo.addEventListener("loadedmetadata", () => {
+  backgroundVideo.currentTime = 2;
+});
+
+
 /***********************
 * TICKET FORM BEHAVIOR *
 ***********************/
@@ -84,3 +95,10 @@ ticketForm.addEventListener("submit", async function (event) {
     alert("Impossible de contacter le serveur.");
   }
 });
+
+
+/***********************
+* FOOTER DATE BEHAVIOR *
+***********************/
+
+document.getElementById("year").textContent = new Date().getFullYear();
