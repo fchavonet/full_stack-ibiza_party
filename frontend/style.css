@@ -308,7 +308,7 @@ nav ul {
 }
 
 /* CALL TO ACTION SECTION */
-#call-to-action-section {
+#social-section {
     padding: 16rem 2rem;
     display: flex;
     flex-direction: column;
@@ -318,7 +318,7 @@ nav ul {
     overflow: hidden;
 }
 
-#call-to-action-container {
+#social-title {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -326,7 +326,7 @@ nav ul {
     gap: 0.4rem;
 }
 
-#call-to-action-section h3 {
+#social-section h3 {
     font-size: 1rem;
     font-weight: 100;
     letter-spacing: 0.4rem;
@@ -681,7 +681,7 @@ footer p a {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    #call-to-action-section {
+    #social-section {
         padding: 12rem 2rem;
     }
 
@@ -783,13 +783,13 @@ footer p a {
         padding: 0;
     }
 
-    #call-to-action-section {
+    #social-section {
         min-height: auto;
         padding: 8rem 1.2rem;
         gap: 2rem;
     }
 
-    #call-to-action-section h3 {
+    #social-section h3 {
         font-size: 0.75rem;
         letter-spacing: 0.2rem;
         line-height: 1.8;

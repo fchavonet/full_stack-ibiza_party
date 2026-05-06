@@ -42,8 +42,15 @@ setInterval(updateCountdown, 1000);
 
 const backgroundVideo = document.getElementById("background-video");
 
-backgroundVideo.addEventListener("loadedmetadata", () => {
+backgroundVideo.preload = "auto";
+backgroundVideo.load();
+
+backgroundVideo.addEventListener("loadedmetadata", function () {
   backgroundVideo.currentTime = 2;
+
+  backgroundVideo.play().catch(function () {
+    // Autoplay silently blocked if browser refuses it.
+  });
 });
 
 

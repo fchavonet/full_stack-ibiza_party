@@ -11,6 +11,8 @@
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
+    <!-- Preload video -->
+    <link rel="preload" href="./assets/videos/daft_punk-around_the_world.mp4" as="video" type="video/mp4">
     <!-- JavaScript -->
     <script src="./script.js" defer></script>
 </head>
@@ -34,7 +36,7 @@
                 </li>
 
                 <li>
-                    <a href="#call-to-action-section">Social</a>
+                    <a href="#social-section">Social</a>
                 </li>
 
                 <li>
@@ -174,21 +176,20 @@
 
         <!-- VIDEO SECTION -->
         <section id="video-section">
-            <video id="background-video" autoplay loop muted playsinline>
+            <video id="background-video" autoplay loop muted playsinline preload="auto">
                 <source src="./assets/videos/daft_punk-around_the_world.mp4" type="video/mp4">
             </video>
         </section>
 
-        <!-- CALL TO ACTION SECTION -->
-        <section id="call-to-action-section">
-            <div id="call-to-action-container">
+        <!-- SOCIAL SECTION -->
+        <section id="social-section">
+            <div id="social-title">
                 <h2>Partagez votre expérience</h2>
                 <h3>Et ne manquez pas l'événement électro de l'année !</h3>
             </div>
 
             <span id="tag" data-text="#IbizaParty">#IbizaParty</span>
 
-            <!-- SOCIALS -->
             <div id="social-container">
                 <p>Suivez-nous sur</p>
 
@@ -217,6 +218,7 @@
                         </svg>
                     </a>
                 </div>
+            </div>
         </section>
 
         <!-- TICKET SECTION -->
