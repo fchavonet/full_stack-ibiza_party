@@ -309,7 +309,10 @@ nav ul {
 
 /* CALL TO ACTION SECTION */
 #social-section {
-    padding: 16rem 2rem;
+    padding-top: 8rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
+    padding-bottom: 2rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -333,7 +336,6 @@ nav ul {
     text-align: center;
 }
 
-/* HASHTAG */
 #tag {
     position: relative;
     max-width: 100%;
@@ -379,7 +381,6 @@ nav ul {
     animation: tag-chromatic-right 2.2s infinite steps(2);
 }
 
-/* SOCIALS */
 #social-container {
     display: flex;
     flex-direction: column;
@@ -505,6 +506,96 @@ nav ul {
     100% {
         clip-path: inset(80% 0 0 0);
         transform: translate(3px, 1px);
+    }
+}
+
+/* GALLERY SECTION */
+#gallery-section {
+    position: relative;
+    width: 100%;
+    padding-top: 4rem;
+    padding-bottom: 8rem;
+    overflow: hidden;
+    background: linear-gradient(to bottom, transparent, rgba(254, 17, 173, 0.08), transparent);
+}
+
+.gallery-container {
+    display: flex;
+    width: max-content;
+    gap: 1.5rem;
+    animation: gallery-scroll 40s linear infinite;
+}
+
+.gallery-track:hover {
+    animation-play-state: paused;
+}
+
+.gallery-slide {
+    position: relative;
+    width: 26rem;
+    height: 16rem;
+    overflow: hidden;
+    flex-shrink: 0;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #111111;
+    box-shadow:
+        0 0 20px rgba(254, 17, 173, 0.12),
+        0 0 60px rgba(143, 0, 255, 0.08);
+}
+
+.gallery-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top,
+            rgba(9, 0, 20, 0.5),
+            transparent 40%);
+    pointer-events: none;
+}
+
+.gallery-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-slide:hover img {
+    transform: scale(1.08);
+}
+
+/* EDGE FADE */
+#gallery-section::before,
+#gallery-section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 10rem;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#gallery-section::before {
+    left: 0;
+    background: linear-gradient(to right, var(--global-background), transparent);
+}
+
+#gallery-section::after {
+    right: 0;
+    background: linear-gradient(to left, var(--global-background), transparent);
+}
+
+/* ANIMATION */
+@keyframes gallery-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(calc(-50% - 0.75rem));
     }
 }
 
@@ -682,7 +773,7 @@ footer p a {
     }
 
     #social-section {
-        padding: 12rem 2rem;
+        padding: 6rem 2rem;
     }
 
     #tag {
@@ -708,13 +799,17 @@ footer p a {
     }
 
     section {
-        min-height: 100dvh;
+        min-height: auto;
         height: auto;
-        padding: 7rem 1.2rem 3rem;
+        padding: 5rem 1.2rem;
+    }
+
+    #hero-section,
+    #video-section {
+        min-height: 100dvh;
     }
 
     #hero-section {
-        height: 100dvh;
         padding-top: 8rem;
     }
 
@@ -741,7 +836,7 @@ footer p a {
     }
 
     #about-section {
-        padding: 6rem 1.2rem 5rem;
+        padding: 5rem 1.2rem;
     }
 
     #about-container {
@@ -776,16 +871,18 @@ footer p a {
     }
 
     #lineup-section {
-        padding: 6rem 1.2rem;
+        padding: 5rem 1.2rem;
+        gap: 3rem;
     }
 
     #video-section {
         padding: 0;
+        margin: 2rem 0;
     }
 
     #social-section {
         min-height: auto;
-        padding: 8rem 1.2rem;
+        padding: 5rem 1.2rem;
         gap: 2rem;
     }
 
@@ -823,6 +920,22 @@ footer p a {
     #social-links svg {
         width: 1.25rem;
         height: 1.25rem;
+    }
+
+    #gallery-section {
+        padding-top: 3rem;
+        padding-bottom: 5rem;
+    }
+
+    .gallery-slide {
+        width: 18rem;
+        height: 11rem;
+        border-radius: 1rem;
+    }
+
+    #ticket-section {
+        padding: 5rem 1.2rem;
+        gap: 3rem;
     }
 
     #ticket-container {
@@ -882,5 +995,10 @@ footer p a {
     #social-links a {
         width: 3rem;
         height: 3rem;
+    }
+
+    .gallery-slide {
+        width: 15rem;
+        height: 9rem;
     }
 }
