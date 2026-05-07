@@ -103,7 +103,20 @@ python app.py
 
 You can also test the frontend version of the project online by clicking [here](https://fchavonet.github.io/full_stack-ibiza_party/frontend/index.html).
 
-![Screenshot](./assets/images/screenshot/desktop-screenshot.webp)
+<table align="center">
+    <tr>
+        <th align="center" style="text-align: center;">Desktop view</th>
+        <th align="center" style="text-align: center;">Mobile view</th>
+    </tr>
+    <tr valign="top">
+        <td align="center">
+            <img width="100%" src="./assets/images/screenshots/desktop-screenshot.webp" alt="Desktop Screenshot">
+        </td>
+        <td align="center">
+            <img width="100%" src="./assets/images/screenshots/mobile-screenshot.webp" alt="Mobile Screenshot">
+        </td>
+    </tr>
+</table>
 
 ## What's Next?
 
